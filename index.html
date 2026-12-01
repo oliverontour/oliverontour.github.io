@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OLIVER GROß</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-violet: #f5f2fa;
+      --bg-card: #fcfbfe;
+      --bg-soft: #ebe4f5;
+      --text-main: #000000;
+      --heading-gray-90: #1a1a1a;
+      --heading-gray-90: color-mix(in srgb, #000000 90%, #ffffff 10%);
+      --text-muted: #2e2a36;
+      --accent: #7658a6;
+      --accent-dark: #583e82;
+      --border-violet: #d5c9e8;
+      --shadow: 0 10px 28px rgba(42, 26, 68, 0.06);
+      --radius: 14px;
+      --max-width: 920px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 88px;
+    }
+
+    body {
+      font-family: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      background-color: var(--bg-violet);
+      color: var(--text-main);
+      line-height: 1.72;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Navigation oben zu den fetten Überschriften */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(245, 242, 250, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-violet);
+    }
+
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0.8rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--heading-gray-90);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.75rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.84rem;
+      font-weight: 500;
+      padding: 0.25rem 0.45rem;
+      border-radius: 6px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--accent-dark);
+      background-color: var(--bg-soft);
+      outline: none;
+    }
+
+    /* Seiteninhalt */
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 2.25rem 1.25rem 4.5rem;
+    }
+
+    .intro-card,
+    .bereich-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-violet);
+      border-radius: var(--radius);
+      padding: 2.2rem 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .intro-card {
+      background: linear-gradient(155deg, #fcfbfe 0%, #ede6f7 100%);
+    }
+
+    .bereich-card {
+      margin-top: 2.5rem;
+    }
+
+    h2.fette-ueberschrift {
+      font-family: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: clamp(1.65rem, 3.3vw, 2.2rem);
+      font-weight: 700;
+      color: var(--heading-gray-90);
+      margin-bottom: 1.15rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--bg-soft);
+    }
+
+    .intro-card h2.fette-ueberschrift + p,
+    .intro-card h2.fette-ueberschrift + ul {
+      margin-top: 0;
+    }
+
+    .intro-card .fette-ueberschrift:not(:first-child) {
+      margin-top: 1.6rem;
+    }
+
+    h3.zwischenueberschrift {
+      font-family: "IBM Plex Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--heading-gray-90);
+      margin-top: 1.45rem;
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      margin-bottom: 0.95rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .themen-liste {
+      list-style: none;
+      margin: 0.75rem 0 1.25rem;
+      padding: 1rem 1.25rem;
+      background-color: rgba(235, 228, 245, 0.55);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+    }
+
+    .themen-liste li {
+      padding: 0.22rem 0;
+    }
+
+    .text-liste {
+      margin: 0.5rem 0 1.15rem 1.35rem;
+    }
+
+    .text-liste li {
+      margin-bottom: 0.35rem;
+    }
+
+    .hinweis-box {
+      background-color: var(--bg-soft);
+      border-radius: 10px;
+      padding: 1rem 1.2rem;
+      margin: 1.1rem 0;
+      font-size: 0.95rem;
+    }
+
+    .kontakt-link {
+      color: var(--accent-dark);
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Slider (für 1-7 Bilder) */
+    .bilder-slider {
+      margin-top: 1.6rem;
+    }
+
+    .slider-buehne {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      border: 1px solid var(--border-violet);
+      background-color: var(--bg-soft);
+      aspect-ratio: 16 / 10;
+    }
+
+    .slider-spur {
+      display: flex;
+      height: 100%;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slider-folie {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .slider-folie img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slider-unterschrift {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 0.65rem 1rem;
+      background: linear-gradient(transparent, rgba(26, 26, 26, 0.8));
+      color: #ffffff;
+      font-size: 0.85rem;
+    }
+
+    .slider-steuerung {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+    }
+
+    .slider-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-violet);
+      color: var(--text-main);
+      padding: 0.4rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .slider-btn:hover:not(:disabled) {
+      background: var(--bg-soft);
+      border-color: var(--accent);
+    }
+
+    .slider-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .slider-punkte {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .slider-punkt {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: none;
+      background: var(--border-violet);
+      cursor: pointer;
+      padding: 0;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .slider-punkt.aktiv {
+      background: var(--accent);
+      transform: scale(1.2);
+    }
+
+    .slider-zaehler {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      min-width: 3.2rem;
+      text-align: right;
+    }
+
+    footer {
+      max-width: var(--max-width);
+      margin: 2.5rem auto 2rem;
+      padding: 1.25rem 1.25rem 0;
+      border-top: 1px solid var(--border-violet);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .nach-oben {
+      color: var(--accent-dark);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    @media (max-width: 640px) {
+      .intro-card,
+      .bereich-card {
+        padding: 1.5rem 1.2rem;
+      }
+
+      .slider-buehne {
+        aspect-ratio: 4 / 3;
+      }
+    }
+  </style>
+</head>
+<body id="oben">
+  <header class="site-header">
+    <nav class="nav-inner" aria-label="Bereiche der Web-Visitenkarte">
+      <a class="brand" href="#oben">Oliver Groß</a>
+      <ul class="nav-links">
+        <li><a href="#mini-vita">MINI-VITA</a></li>
+        <li><a href="#parsifal">PARSIFAL</a></li>
+        <li><a href="#moldaukloester">MOLDAUKLÖSTER</a></li>
+        <li><a href="#st-georg">ST. GEORG</a></li>
+        <li><a href="#goethes-maerchen">GOETHES MÄRCHEN</a></li>
+        <li><a href="#bewegungskunst-und-eurythmie">BEWEGUNGSKUNST UND EURYTHMIE</a></li>
+        <li><a href="#ernaehrung">ERNÄHRUNG</a></li>
+        <li><a href="#verantwortungseigentum">VERANTWORTUNGSEIGENTUM</a></li>
+        <li><a href="#impressum">IMPRESSUM</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro-card" aria-label="Einleitung">
+      <h2 class="fette-ueberschrift">OLIVER GROß</h2>
+      <p>Folgende Themen werden vorgestellt:</p>
+      <ul class="themen-liste">
+        <li>Der Parsifal von Richard Wagner</li>
+        <li>
+          Die Zeit der Ottonen und im Speziellen die Wandbilder in St. Georg auf der Reichenau aus ottonischer Zeit,
+          damit zusammenhängend auch Bernward von Hildesheim und St. Pantaleon in Köln
+        </li>
+        <li>Goethes Märchen und das Märchenfenster am Andreashof bei Überlingen</li>
+        <li>Die Moldauklöster: Moldovița, Sucevița, Voroneţ</li>
+        <li>Bewegungskunst und Eurythmie</li>
+        <li>Ernährung</li>
+        <li>Verantwortungseigentum</li>
+      </ul>
+
+      <h2 class="fette-ueberschrift">VISITENKARTE OLIVER GROß</h2>
+      <p>
+        Diese Webseite ermöglicht auch mir selbst, die Themen in der Übersicht zu halten, denen ich viel Zeit und
+        Hinwendung schenken durfte; und eigentlich ist es auch umgekehrt! Ich wurde beschenkt durch wunderbare
+        Eindrücke, unglaubliche Erlebnisse und Aha-Momente.
+      </p>
+      <p>
+        Ein wichtiges und großes Thema in meinem Leben ist „Bewegung". Ich habe Sport an der Deutschen
+        Sporthochschule Köln studiert - aber eigentlich hat mich Sport an sich nie wirklich interessiert, wohl aber
+        Bewegung als Kunst und die Erfahrung der eigenen Leiblichkeit! Mein Körper ist auch Ich, er ist eben nicht
+        nur das Vehikel der Seele oder des Geistes, er ist viel mehr als das.
+      </p>
+      <p>
+        Daneben bin ich vielseitig begeisterbar - und einige dieser Themen, die mich begeistern, werden hier
+        vorgestellt. Über Resonanz, Anregungen von ebenso begeisterten Menschen und einen Austausch freue ich mich.
+      </p>
+
+      <!-- Slider für mehrere Bilder (1-7 Bilder) -->
+      <div class="bilder-slider" data-slider data-images='[
+        {"src": "images/start-1.jpg", "alt": "Eindruck zur Web-Visitenkarte", "caption": "Startbereich – Bild 1 (1–7 Bilder pro Slider)"}
+      ]'></div>
+    </section>
+
+    <section id="mini-vita" class="bereich-card">
+      <h2 class="fette-ueberschrift">MINI-VITA</h2>
+      <ul class="text-liste">
+        <li>Geboren 1973 in Braunschweig</li>
+        <li>Jugend in den 80er Jahren in Hildesheim</li>
+        <li>1993 Abitur an der Freien Waldorfschule Hildesheim</li>
+        <li>Auslandsaufenthalte in Aix-en-Provence, Südfrankreich, und Peking, China</li>
+        <li>Abschluss an der DSHS als Diplom-Sportwissenschaftler</li>
+        <li>Kampfkunstlehrer für die Kampfkünste Wing Tsun und Escrima</li>
+        <li>Yogalehrer</li>
+        <li>Eurythmie-Student an der Alanus Hochschule in Alfter</li>
+      </ul>
+
+      <h3 class="zwischenueberschrift">Berufserfahrung</h3>
+      <ul class="text-liste">
+        <li>Langjährige Leitung einer Schule für Bewegungskunst in Köln</li>
+        <li>
+          Tätigkeiten als Dozent an der Deutschen Sporthochschule und an der Universität Bielefeld im Bereich
+          Bewegungskunst und Sportpsychologie
+        </li>
+        <li>5 Jahre geschäftsführender Gesellschafter Rotonda Business-Club in Köln</li>
+        <li>11 Jahre in leitender Position sowie 7 Jahre in der Geschäftsführung von Sonett in Deggenhausen</li>
+      </ul>
+
+      <h3 class="zwischenueberschrift">Ehrenamt und Mitgliedschaften</h3>
+      <ul class="text-liste">
+        <li>Anthroposophische Gesellschaft</li>
+        <li>Paul Schatz Gesellschaft</li>
+        <li>Schweizerische Richard-Wagner-Gesellschaft</li>
+        <li>Richard-Wagner-Verband Köln</li>
+        <li>Ehrenamtliche Kirchenaufsicht, St. Pantaleon in Köln (älteste der 12 romanischen Kirchen von Köln)</li>
+        <li>IGAV - Interessengemeinschaft Altersversorgung e. V.</li>
+      </ul>
+
+      <h3 class="zwischenueberschrift">Kontakt</h3>
+      <p>
+        <a class="kontakt-link" href="mailto:oliver.gross.koeln@gmail.com">oliver.gross.koeln@gmail.com</a>
+      </p>
+
+      <!-- Slider für mehrere Bilder (1-7 Bilder) -->
+      <div class="bilder-slider" data-slider data-images='[
+        {"src": "images/vita-1.jpg", "alt": "Mini-Vita Bild 1", "caption": "Mini-Vita – Bild 1 (1–7 Bilder pro Slider)"}
+      ]'></div>
+    </section>
+
+    <section id="parsifal" class="bereich-card">
+      <h2 class="fette-ueberschrift">PARSIFAL</h2>
+      <p>
+        Der Parsifal - oder besser: der Parzival, dessen Geschichte u.a. von Wolfram von Eschenbach (geboren um
+        1160/80; gestorben um 1220) niedergeschrieben wurde - begleitet mich schon seit meiner Jugend, seit der
+        Parzival-Epoche in der Waldorfschule in der 10. oder 11. Klasse, das erinnere ich nicht mehr ganz genau. Eins
+        war aber schon damals klar: Die Geschichte rund um Gralsburg, Gral und Speer mag im 9. Jahrhundert spielen, ist
+        aber heute so aktuell wie damals. Vielleicht ist das eins der Geheimnisse, um sich für Themen dieser Art
+        begeistern zu können? Die Frage nach dem, was in der Geschichte als zeitloses Element schlummert und
+        entschlüsselt werden will.
+      </p>
+      <p>
+        Richtig entzündet hat sich das Feuer dann mit dem Parsifal von Richard Wagner (geboren 1813; gestorben 1883), in
+        der Version, wie er am Goetheanum in Dornach 2022 und 2023 inszeniert und in den folgenden Jahren aufgeführt
+        wurde. Unter der Leitung von Stefan Hasler wurde erstmals die Bewegungskunst Eurythmie in das
+        Bühnenweihfestspiel (das im Jahr 1882 in Bayreuth uraufgeführt wurde) einbezogen. Im Vorfeld dazu sind
+        mehrere für mich unglaubliche Dinge passiert - eine gute Freundin wurde Teil des
+        Parsifal-Eurythmie-Ensembles, der Pianist Stefan Mickisch (geboren 1962; gestorben 2021) ist (leider nur über
+        CDs) in mein Leben gekommen und hat eine bedeutende Spur gelegt, indem er auf seine wunderbare Art Wagner und
+        den Parsifal, am Flügel sitzend, spielt und erklärt. Für mich war das ein Fest.
+      </p>
+      <p>
+        Gleichzeitig stellte sich heraus, dass eine der wichtigsten Melodien des Parsifal - das Abendmahlsmotiv -
+        seinen Ursprung am Bodensee hat, bei Hermannus Contractus von Reichenau (geboren 1013; gestorben 1054). Zu
+        der Zeit habe ich am Bodensee gelebt und ich kannte die Reichenau schon von der kleinen
+        Weltkulturerbe-Basilika St. Georg und dem wunderbaren Bilderzyklus aus ottonischer Zeit (siehe dazu auch auf
+        der Seite St. Georg). Vielleicht hat Hermannus Contractus u. a. unter dem Eindruck dieses Bilderzyklus auch
+        die Melodie (das Alma Redemptoris Mater, ein marianisches Antiphon) komponiert, die später zu einem
+        unbeschreiblich schönen Teil des Vorspiels des Parsifal geworden ist?
+      </p>
+      <p>
+        In den Jahren 2023, 2024 und 2025 war ich dann mit einer jeweils gut vorbereiteten Gruppe von Menschen in den
+        Aufführungen - es wurde gelesen, studiert und es sind erste eigene Texte entstanden. Mit großer Freude sehe ich
+        den nun letzten Aufführungen dieser Inszenierung im März 2027 entgegen. Auf Anfrage der
+        Christengemeinschaft in Überlingen habe ich 2026 einen längeren Parsifal-Vortrag entwickelt, in dem es
+        insbesondere um die Frage nach Gral und Speer geht; daneben stehen die Musik und die Eurythmie im Mittelpunkt.
+        Besonders freue ich mich darüber, dass ich den Vortrag gemeinsam mit Ernst Clauder am Cello halten darf.
+      </p>
+
+      <div class="hinweis-box">
+        <h3 class="zwischenueberschrift" style="margin-top: 0;">
+          Ankündigungstext zur Parsifal-Vortragsreihe im Frühjahr 2027
+        </h3>
+        <p>
+          <strong>PARSIFAL - Vortrag von Oliver Groß</strong><br />
+          mit musikalischen Zitaten am Cello von Ernst Clauder
+        </p>
+        <p>
+          Der Vortrag richtet sich sowohl an Menschen, die sich allgemein für die Parsifal-Erzählung interessieren, als
+          auch für das Bühnenweihfestspiel von Richard Wagner. Im Speziellen ist er geeignet zur Einstimmung auf die
+          Inszenierung des Parsifal mit Eurythmie am Goetheanum, die zum letzten Mal zwischen dem 12. März und 21.
+          März 2027 zu sehen ist.
+        </p>
+        <p>
+          Der Vortrag trägt den Titel:<br />
+          <strong>„Die Wunde schließt der Speer nur, der sie schlug"</strong><br />
+          (Richard Wagner, Parsifal)<br />
+          Vom entfesselten Speer und seiner Rückkehr ins Gralsgebiet
+        </p>
+        <p>
+          <strong>Aus dem Inhalt:</strong><br />
+          Anhand des Entwicklungswegs des Parsifal entfaltet Oliver Groß die Frage danach, wie die oft zerstörerisch
+          wirkende Kraft des Menschen in schöpferische Bahnen finden kann.
+        </p>
+        <p>
+          Mit musikalischen Zitaten am Cello von Ernst Clauder - denn in Richard Wagners Musik ist manches erlebbar, was
+          Worte nur (schwer) umschreiben können.
+        </p>
+        <p>
+          Oliver Groß ist Dipl.-Sportwissenschaftler und begeisterter Parsifal-Forscher, zurzeit studiert er Eurythmie
+          an der Alanus Hochschule in Alfter. Viele Jahre war er Teil der Geschäftsführung von Sonett. Weitere
+          Forschungsfelder sind z. B. Goethes Märchen, die Wandbilder in St. Georg auf der Reichenau aus ottonischer
+          Zeit, die Fresken der Moldauklöster in Rumänien oder im Unternehmenskontext das Themenfeld des
+          Verantwortungseigentums. Siehe dazu auch weiter unten auf dieser Web-Visitenkarte.
+        </p>
+        <p><strong>Termine und Orte:</strong></p>
+        <ul class="text-liste">
+          <li>Fr., 22. Januar 2027, 17.00 Uhr, Thomas-Saal, PSZD Dortmund</li>
+          <li>Sa., 23. Januar 2027, 19.00 Uhr, Klinik Havelhöhe, Saal im Haus 28, Berlin</li>
+          <li>Fr., 12. Februar 2027, 19.00 Uhr, Rudolf Steiner Buchhandlung, Hamburg</li>
+          <li>Fr., 05. März 2027, 12.00 Uhr, Alanus Hochschule, Campus I, Alfter</li>
+          <li>Fr., 05. März 2027, 18.00 Uhr, The New Yorker Hotel, Köln / Abendtermin</li>
+          <li>Sa., 06. März 2027, 18.00 Uhr, Andreashof, Überlingen</li>
+          <li>So., 07. März 2027, 16.00 Uhr, Unternehmen Mitte, Basel, Schweiz</li>
+        </ul>
+        <p>
+          Webseite für weitere Informationen zur Aufführung:
+          <a class="kontakt-link" href="https://www.parsifal-wagner.ch" target="_blank" rel="noopener noreferrer">
+            www.parsifal-wagner.ch
+          </a>
+        </p>
+      </div>
+
+      <!-- Slider für mehrere Bilder (1-7 Bilder) -->
+      <div class="bilder-slider" data-slider data-images='[
+        {"src": "images/parsifal-1.jpg", "alt": "Parsifal Bild 1", "caption": "Parsifal – Bild 1 (1–7 Bilder pro Slider)"}
+      ]'></div>
+    </section>
+
+    <section id="moldaukloester" class="bereich-card">
+      <h2 class="fette-ueberschrift">MOLDAUKLÖSTER</h2>
+      <p>
+        Rumänien habe ich 2020 erstmals besucht - zuerst die Hauptstadt Bukarest und die Region südlich der Karpaten.
+        Auch dazu könnte ich einiges erzählen - es kam aber alles ganz anders: Immer wieder gab es begeisterte
+        Hinweise auf die „Moldauklöster" in der Bukowina, weit im Osten von Rumänien. 2025 habe ich mich dann mit
+        meinem Sohn auf eine abenteuerliche Reise begeben - mit dem Auto sind wir über Wien, Budapest, Timişoara, die
+        berühmte Passstraße Transfăgărășan – über den Hauptkamm der Karpaten -, Sibiu, Brașov, quer durch
+        Transsilvanien, Borsec und weitere Stationen bis in die Bukowina gereist.
+      </p>
+      <p>
+        Unsere dortige Basis war das Dorf Moldovița, in dem sich eines der schönsten der Moldauklöster befindet.
+        Besonders drei der Klöster mit ihrer jeweiligen Klosterkirche haben uns begeistert: Das Frauenkloster
+        Moldoviţa (dessen heutige Verkündigungskirche im Jahr 1532 unter Woiwode Petru Rareş errichtet wurde) würde
+        ich als die lieblichste und einladendste der drei Klosteranlagen beschreiben. Das Kloster Sucevița (Kirche der
+        Auferstehung, erbaut ab 1581 durch die Familie Movilă) ist besonders trutzig und kraftvoll, und das Kloster
+        Voroneţ (Kirche des Heiligen Georg, errichtet im Jahr 1488 unter Stefan dem Großen) wirkt wie der Feingeist
+        unter den dreien; hier steht man auch vor dem berühmten Voroneţ-Blau, einem Farbton, der Teil des kulturellen
+        Erbes von Rumänien ist. Alle drei Klöster sind landschaftlich wunderbar in die Hügel der Bukowina integriert.
+        Alle Anlagen sind von einer Art Burgmauer umgeben. Man betritt das Gelände jeweils über ein großes Tor -
+        inmitten eines gepflegten Gartens tritt einem jeweils eine kompakte Kirche entgegen. Anstatt uns ins Innere zu
+        ziehen, leuchtet uns die vollständig bemalte Fassade entgegen. Über und über mit Fresken bedeckt, wirkt die von
+        der Sonne beschienene Fassade fast wie ein gotisches Fenster in St. Denis oder Chartres. Die dicken Wände
+        bekommen etwas Leichtes - anstatt im Inneren einer Kathedrale von bunten Fenstern beleuchtet zu werden, scheint
+        hier durch die Wände zu quellen und zu leuchten, was im Inneren der Kirche Programm ist.
+      </p>
+      <p>
+        Auch innen sind die Kirchlein vollständig ausgemalt - unfassbar und zum Staunen sind aber vor allem die
+        Bemalungen (Fresken) außen, die die Jahrhunderte überdauert haben. 2026 habe ich die Klöster erneut besucht -
+        und auch für 2027 ist eine Reise geplant. Bei Interesse biete ich gerne eine Studienreise zu den Klöstern an.
+      </p>
+
+      <!-- Slider für mehrere Bilder (1-7 Bilder) -->
+      <div class="bilder-slider" data-slider data-images='[
+        {"src": "images/moldaukloester-1.jpg", "alt": "Moldauklöster Bild 1", "caption": "Moldauklöster – Bild 1 (1–7 Bilder pro Slider)"}
+      ]'></div>
+    </section>
+
+    <section id="st-georg" class="bereich-card">
+      <h2 class="fette-ueberschrift">ST. GEORG</h2>
+      <p>
+        Die kleine Weltkulturerbe-Basilika St. Georg auf der Reichenau beeindruckt vor allem durch den großen
+        Bilderzyklus von biblischen Heils- und Auferweckungsszenen aus ottonischer Zeit (um das Jahr 1000). Acht große
+        rechteckige Wandbilder erzählen auf eine geheimnisvolle Weise den Entwicklungsgang des Menschen. Auch wenn die
+        Fresken nicht besonders gut erhalten sind, ist es immer wieder wie ein Wunder, wenn man den kleinen Kirchenraum
+        betritt; die Komposition, die Mäanderbänder, das Bildprogramm versetzen in eine andere Welt. Schon dreimal durfte
+        ich eine Gruppe durch die Basilika führen und immer entdeckt man neue Geheimnisse.
+      </p>
+      <p>
+        Vielleicht kann man zur Komposition Folgendes andeuten: Die insgesamt 8 Bilder, 4 auf der Nordseite und 4 auf
+        der Südseite, bilden einerseits eine siebenstufige Entwicklung ab - dabei bilden Bild 4 und 5 eine Einheit.
+        Gleichzeitig bilden immer die zwei sich gegenüberliegenden Bilder ein Paar. Ganz markant zeigt sich das an den
+        jeweils ersten Bildern im Westen des Langhauses: An der Nordwand ganz links (von West nach Ost als Bild 1)
+        befindet sich die Heilung des Besessenen von Gerasa, während direkt gegenüber an der Südwand ganz links (Bild
+        8, ebenso ganz im Westen) die Auferweckung des Lazarus zu finden ist. Auch sind alle Bilder in 4 Ebenen
+        unterteilt - ein weiteres wunderbares Geheimnis, das zu entschlüsseln ist.
+      </p>
+      <p>
+        Der Bilderzyklus ist auch Teil meiner Liebe für die Ottonen, für Bernward von Hildesheim (geboren um 960;
+        gestorben 1022), die Michaelskirche in Hildesheim (deren Grundsteinlegung 1010 erfolgte und deren Unterkirche
+        am 29. September 2022 feierlich geweiht wurde), die große Bronzetür im Hildesheimer Dom (1015), die
+        Bernwardssäule (ebenfalls im Hildesheimer Dom, um 1020), aber auch für Kaiser Otto I. (geboren 912; gestorben
+        973) und seinen Bruder, Erzbischof Bruno von Köln (geboren 925; gestorben 965), Kaiser Otto II. (geboren 955;
+        gestorben 983) und seine Frau, die Kaiserin Theophanu (geboren um 960; gestorben 991), sowie Otto III.
+        (geboren 980; gestorben 1002). Bruno und Theophanu liegen in St. Pantaleon in Köln, wo ich an vielen
+        Samstagen von 14 bis 16 Uhr Kirchenaufsicht mache.
+      </p>
+      <p>
+        Bei Interesse biete ich gerne Führungen in St. Georg, gerne aber auch in Köln oder Hildesheim an.
+      </p>
+
+      <!-- Slider für mehrere Bilder (1-7 Bilder) -->
+      <div class="bilder-slider" data-slider data-images='[
+        {"src": "images/st-georg-1.jpg", "alt": "St. Georg Reichenau Bild 1", "caption": "St. Georg – Bild 1 (1–7 Bilder pro Slider)"}
+      ]'></div>
+    </section>
+
+    <section id="goethes-maerchen" class="bereich-card">
+      <h2 class="fette-ueberschrift">GOETHES MÄRCHEN</h2>
+      <p>
+        Das Büchlein mit Goethes Märchen steht schon lange bei mir im Bücherregal - jedoch ist es mir viele Jahre
+        fremd und verschlossen geblieben. Johann Wolfgang von Goethe (geboren 1749; gestorben 1832) veröffentlichte
+        dieses rätselhafte Werk unter dem schlichten Titel „Das Märchen" im Jahr 1795 zum Abschluss seines
+        Novellenzyklus „Unterhaltungen deutscher Ausgewanderten" in der von Friedrich Schiller herausgegebenen
+        Zeitschrift „Die Horen".
+      </p>
+      <p>
+        2019 stand ich mit einer Freundin vor dem violetten Märchenfenster in der Kapelle im Andreashof bei
+        Überlingen; eigentlich wollte ich mir einige schöne Turmaline anschauen - das Fenster war mir noch gar nicht
+        vertraut, ich fand es schön, wusste aber nicht, welche Geschichte die Bilder darauf erzählen -, aber es kam
+        anders als geplant. Meine Begleitung stand wie gebannt vor den lila leuchtenden Bildern, auch ihr war nicht
+        sofort klar, worum es ging. In einem Bild wurde der stürzende Chronos entdeckt, wobei die erzählte Geschichte
+        und das Bild zu einem großartigen Gesamteindruck verschmolzen. Dann wurde aber alles klarer und Bild für Bild
+        wurden Ausschnitte aus Goethes Märchen von der grünen Schlange und der schönen Lilie lebendig. Das war der
+        Einstieg, es folgten selbst erarbeitete Vorträge und eine mehrjährige Beschäftigung mit dem Märchen. Jetzt habe
+        ich schon einige Vorträge vor dem Fenster gehalten - ich liebe den Ort, das Fenster ist eine gute Vorlage, um
+        in das Märchen einzusteigen, auch wenn es aus einer Zeit stammt, die vielleicht nicht mehr ganz aktuell ist.
+      </p>
+      <p>
+        Für mich enthält Goethes Märchen die denkerische Grundlage der Anthroposophie. Rudolf Steiner (geboren 1861;
+        gestorben 1925) beschäftigte sich intensiv mit dem Werk und veröffentlichte dazu maßgebliche Schriften wie
+        seinen Aufsatz „Goethes geheime Offenbarung" im Jahr 1899. Mir macht es Spaß, das Märchen zu erzählen,
+        gleichzeitig zu deuten und dabei den Versuch zu unternehmen, nachzuempfinden, was wohl Rudolf Steiner beim Lesen
+        und Studieren darin entdeckt hat.
+      </p>
+      <p>
+        Bei Interesse biete ich gerne eine Märchenstunde vor dem Fenster an.
+      </p>
+
+      <!-- Slider für mehrere Bilder (1-7 Bilder) -->
+      <div class="bilder-slider" data-slider data-images='[
+        {"src": "images/goethes-maerchen-1.jpg", "alt": "Goethes Märchen Bild 1", "caption": "Goethes Märchen – Bild 1 (1–7 Bilder pro Slider)"}
+      ]'></div>
+    </section>
+
+    <section id="bewegungskunst-und-eurythmie" class="bereich-card">
+      <h2 class="fette-ueberschrift">BEWEGUNGSKUNST UND EURYTHMIE</h2>
+      <p>
+        Bewegung ist ein Thema meines Lebens: Kampfkunst, Sportstudium, Yoga, Eurythmie in der Waldorfschule - das war
+        und ist alles wunderbar und mehr als ein Hobby für mich. Die Eurythmie wurde ursprünglich von Rudolf Steiner
+        als neue Bewegungskunst initiiert. Eine allererste Idee für diese Bewegungsform war bereits im Jahr 1908 zu
+        ahnen, bevor sie ab 1912 konkret ausgearbeitet wurde. Die großen Grundlagenkurse, der Ton-Eurythmie-Kurs
+        (Februar 1924) und der Laut-Eurythmie-Kurs (Juni/Juli 1924), wurden 1924 in Dornach gehalten.
+      </p>
+      <p>
+        Zurzeit darf ich neben meiner Tätigkeit für Sonett tiefer in das Feld der Eurythmie einsteigen. Zum Thema
+        Zeitgenössischer Tanz hätte ich gerne einen besseren Überblick. In meinem Studium an der Deutschen
+        Sporthochschule durfte ich die Wegbereiter*innen des modernen Tanzes wie Rudolf von Laban und Mary Wigman und
+        weitere kennenlernen. Aber auch die ganz großen Namen der jüngeren Tanzgeschichte und Gegenwart gehören als
+        Beispiele dazu: das Tanztheater von Pina Bausch, die radikalen Dekonstruktionen von William Forsythe sowie die
+        ausdrucksstarken Choreografien von Nacho Duato, Akram Khan und vielen anderen, die den Tanz bis heute
+        fortlaufend neu definieren.
+      </p>
+
+      <!-- Slider für mehrere Bilder (1-7 Bilder) -->
+      <div class="bilder-slider" data-slider data-images='[
+        {"src": "images/bewegungskunst-1.jpg", "alt": "Bewegungskunst und Eurythmie Bild 1", "caption": "Bewegungskunst und Eurythmie – Bild 1 (1–7 Bilder pro Slider)"}
+      ]'></div>
+    </section>
+
+    <section id="ernaehrung" class="bereich-card">
+      <h2 class="fette-ueberschrift">ERNÄHRUNG</h2>
+      <p><strong>Kosmische Kräfte und biologische Selbstverantwortung</strong></p>
+      <p>
+        Die folgenden Gedanken spiegeln meine persönlichen Erfahrungen, Recherchen und sportwissenschaftlichen
+        Beobachtungen wider. Sie stellen keine medizinische oder ernährungstherapeutische Beratung dar.
+      </p>
+
+      <h3 class="zwischenueberschrift">1. Der Ausgangspunkt</h3>
+      <p>
+        Die klassische, materialistische Ernährungswissenschaft reduziert Nahrung auf bloße Treibstoffe:
+        Kohlenhydrate, Fette und Proteine. Rudolf Steiner (RS) setzte dem die kosmische Ernährung entgegen - die
+        Perspektive, dass Nahrung in erster Linie Träger von feinstofflicher Qualität und Information ist. Nahrung
+        erzählt unserem Organismus eine „Geschichte", die im Darm - dem eigentlichen, stoffwechselaktiven „Gehirn"
+        unseres Körpers - entschlüsselt wird. Bisher bildet fast ausschließlich die biologisch-dynamische
+        Landwirtschaft (Demeter) diese qualitative Tiefendimension in der Erzeugung ab. Doch dieser originär
+        anthroposophische Bereich wird von der breiten Masse der Gesellschaft kaum beachtet und verstanden. Schlimmer
+        noch: Die Biodynamik ist ein ungeheurer Schatz, der heute leider nicht einmal mehr vom eigenen
+        biodynamischen Nachwuchs in seiner vollen Tiefe gepflegt wird. Ich erinnere mich noch, wie begeistert ich war,
+        als ich an einem frühen und sonnigen Morgen im Landwirtschaftspraktikum eins der biodynamischen Präparate
+        rühren durfte! Was für eine gewaltige Dimension - der Mensch im Umgang mit aufbauenden, lebenfördernden
+        Kräften.
+      </p>
+      <p>
+        Wir erhalten unser Leben als (göttlich) gegebenes „Anfangskapital", stehen heute jedoch vor einem Paradoxon:
+        Unsere Lebenserwartung (Lifespan) steigt, während unsere gesunde Lebensspanne (Healthspan) schrumpft. Wir
+        überleben im Alter oft nur dank synthetischer Medikation. Um das volle Potenzial unserer Biografie zu
+        entfalten, müssen wir die Verantwortung für unsere Gesundheit bewusst in die eigenen Hände nehmen.
+      </p>
+
+      <h3 class="zwischenueberschrift">2. Das evolutionäre Dilemma: Warum die Natur uns im Stich lässt</h3>
+      <p>
+        Die biologische Evolution folgt keinem altruistischen Entwurf für ein langes, weises Leben. Ihr Ziel ist die
+        Reproduktion und das Sichern der Art.
+      </p>
+      <p>
+        Das Nachlassen der Selektion: Sobald die reproduktive Phase des Menschen abgeschlossen ist, erlischt der
+        evolutionäre Selektionsdruck. Ob ein Organismus ab dem 50. Lebensjahr an Krebs, Diabetes oder Gefäßkrankheiten
+        leidet, ist für die Weitergabe der Gene irrelevant.
+      </p>
+      <p>
+        Das biologische Vakuum: Wir werden ab der Lebensmitte von den gestaltenden Kräften der Evolution in gewisser
+        Weise „vernachlässigt". Das bedeutet: Ein gesundes Altern ist kein genetischer Automatismus, sondern
+        verlangt ein bewusstes, individuelles Eingreifen des menschlichen Ichs.
+      </p>
+      <p>
+        Auch anthroposophisch-geistig bzw. allgemeinmenschlich bedeutet dies nichts anderes als den Übergang vom
+        „Beschenktsein zur Eigenverantwortung.
+      </p>
+
+      <h3 class="zwischenueberschrift">3. Die historische Sackgasse: Die Herrschaft der Kohlenhydrate</h3>
+      <p>
+        Die Ernährung der letzten 200 Jahre - forciert durch die industrielle Revolution, gefolgt von Weltkriegen und
+        dem Wiederaufbau – war eine reine Mangelverwaltung. Es ging ausschließlich darum, billige Energiereserven zu
+        füllen. Generationen haben sich wortwörtlich „zu Tode gearbeitet", indem sie ihren Motor mit reinen
+        Kohlenhydraten (Weißmehl, raffinierter Zucker, weißer Reis) befeuerten. Diese leeren Energieträger enthalten
+        kaum Substanzen, die der Körper für seine komplexen Reparatur- und Erhaltungsprozesse benötigt. Am modernen
+        Schreibtisch führt dieser historische Überschuss an „Kraftstoff" häufig zu ungünstigen Fetteinlagerungen und
+        stillen Entzündungen.
+      </p>
+
+      <h3 class="zwischenueberschrift">4. Die Praxis einer evolutionär-anthroposophischen Ernährung</h3>
+      <p>
+        Um die Physis als tragfähiges Instrument für den Geist zu erhalten, lohnt es sich, die Basis der
+        biodynamischen Ernährung mit den Erkenntnissen moderner Mikronährstoff-, Protein- und Sportwissenschaft zu
+        verknüpfen. Das traditionelle, primär auf Getreide und Müsli basierende Ideal der anthroposophischen Szene
+        greift aus heutiger Sicht oft zu kurz.
+      </p>
+      <p>
+        <strong>Die Ernährungsmatrix im Alltag (Fokus Eiweiß):</strong><br />
+        Das Protein-Fundament im Alter: Im Zentrum dieser Ernährungsweise steht eine deutliche Erhöhung von
+        hochwertigem Eiweiß. Vor allem mit zunehmendem Alter benötigt der Organismus spürbar mehr Proteine, um dem
+        natürlichen Gewebeabbau entgegenzuwirken.
+      </p>
+      <p>
+        Wer nicht rein vegan lebt, erreicht dies z. B. über hochwertigen Quark (möglichst mager und synergistisch
+        kombiniert mit Lein- und Olivenöl), über Eier und Walnüsse etc. Ergänzt wird dies durch frische,
+        unverarbeitete Lebensmittel, reichlich Tiefengrün, Kräuter sowie milchsauer vergorene Produkte (z. B. Kimchi),
+        die das Mikrobiom nähren.
+      </p>
+      <p>
+        Die Einheitskost der Industrie meiden: Stark verarbeitete Kohlenhydrate (Weißbrot, Pasta, geschälter Reis)
+        spielen in diesem Konzept nur noch eine untergeordnete Rolle. Viele hochverarbeitete Supermarktprodukte, die
+        unnatürlich lange haltbar sind (ausgenommen Getrocknetes/Tiefgekühltes), bestehen aus denaturierten Rohstoffen
+        und raffiniertem Zucker und werden weitgehend gemieden.
+      </p>
+      <p>
+        <strong>Ergänzung der Lebenskräfte (Mikronährstoffe):</strong><br />
+        Die Anthroposophie hat das Thema der gezielten Mikronährstoff-Versorgung aus meiner Sicht lange Zeit zu wenig
+        beachtet. Unsere Nahrung hat durch ausgelaugte Böden vielerorts an Nährstoffdichte eingebüßt (die
+        biodynamischen Böden sind hier natürlich deutlich im Vorteil). Wildlachs als weiteres Beispiel - einst das
+        hochpotente, fett- und eiweißreiche Hauptnahrungsmittel athletischer, kerngesunder indigener Völker des
+        pazifischen Nordwestens - ist heute aufgrund von Umwelt- und Schwermetallbelastungen kaum noch unbedenklich
+        konsumierbar. Ein von Mängeln geschwächter Körper besitzt oft nicht die Konstitution, um spirituelle Impulse
+        oder regulative Therapieansätze optimal aufzunehmen.
+      </p>
+
+      <!-- Slider für mehrere Bilder (1-7 Bilder) -->
+      <div class="bilder-slider" data-slider data-images='[
+        {"src": "images/ernaehrung-1.jpg", "alt": "Ernährung Bild 1", "caption": "Ernährung – Bild 1 (1–7 Bilder pro Slider)"}
+      ]'></div>
+    </section>
+
+    <section id="verantwortungseigentum" class="bereich-card">
+      <h2 class="fette-ueberschrift">VERANTWORTUNGSEIGENTUM</h2>
+      <p>
+        Das Feld des Verantwortungseigentums ist mir vor allem in meiner Zeit als Teil der Geschäftsführung von Sonett
+        ans Herz gewachsen. Ein angrenzendes Feld ist das bedingungslose Grundeinkommen, dessen Grundidee in etwa
+        lauten kann: Der Mensch kann eigentlich nicht für Geld arbeiten (dann würde er sich selbst versklaven) – aber er
+        braucht Geld, um arbeiten zu können. Diesen Gedanken habe ich weiterentwickelt und er lässt sich auf ganze
+        Unternehmen anwenden; dann müsste es heißen: Ein Unternehmen existiert nicht für die Gewinne (sondern für
+        sinnvolle Produkte oder Dienstleistungen), braucht aber unbedingt Gewinne, um sich gesund entwickeln zu können.
+      </p>
+      <p>
+        Verantwortungseigentum bedeutet, ein Unternehmen nicht als Privatbesitz zu verstehen, sondern als etwas, das
+        eine eigene „Unternehmenspersönlichkeit" darstellt, für die wir uns als Menschen verantwortlich machen müssen.
+        Das rechtliche und wirtschaftliche Konzept wird in der Praxis oft über ein Stiftungsmodell gelöst. Ein so
+        strukturiertes Unternehmen kann nicht verkauft, vererbt oder spekulativ erworben werden. Ein Einstieg in die
+        Unternehmensleitung kann unabhängig von der Kapitalkraft stattfinden; der Ausstieg findet ebenso statt, ohne dass
+        z. B. Unternehmensanteile veräußert werden könnten.
+      </p>
+      <p>
+        Wenn man das Konzept tiefer ergründet, stößt man unweigerlich auf Rudolf Steiner. Besonders in seinem
+        Vortragszyklus „Das Karma des Berufes" aus dem Jahr 1916 (GA 172) wird der Begriff der menschlichen Arbeit
+        radikal neu gefasst. Steiner löst die Arbeit aus dem damals modernen, rein ökonomischen Kontext heraus. Es geht
+        um eine tiefgreifende spirituelle Transformation der Arbeitswelt, bei der die Arbeit wieder einen zutiefst
+        menschlichen, fast sakralen Sinn bekommt - die Werkbank wird im übertragenen Sinne zum Altar, an dem der Mensch
+        für die Gemeinschaft wirkt.
+      </p>
+      <p>
+        Bei Sonett ist dieses Thema in weitere Felder eingefasst: z. B. in die Frage nach der partnerschaftlichen
+        Führung und der Kultur der Zusammenarbeit sowie der dynamischen Qualität und Ökologie.
+      </p>
+
+      <!-- Slider für mehrere Bilder (1-7 Bilder) -->
+      <div class="bilder-slider" data-slider data-images='[
+        {"src": "images/verantwortungseigentum-1.jpg", "alt": "Verantwortungseigentum Bild 1", "caption": "Verantwortungseigentum – Bild 1 (1–7 Bilder pro Slider)"}
+      ]'></div>
+    </section>
+
+    <section id="impressum" class="bereich-card">
+      <h2 class="fette-ueberschrift">IMPRESSUM</h2>
+      <p>
+        <strong>Angaben gemäß § 5 DDG</strong><br />
+        Oliver Groß<br />
+        <!-- Bitte ggf. Straße, Hausnummer, PLZ und Ort ergänzen -->
+        [Straße und Hausnummer bitte ergänzen]<br />
+        [PLZ und Ort bitte ergänzen]
+      </p>
+      <p>
+        <strong>Kontakt</strong><br />
+        E-Mail: <a class="kontakt-link" href="mailto:oliver.gross.koeln@gmail.com">oliver.gross.koeln@gmail.com</a>
+      </p>
+      <p>
+        <strong>Verantwortlich für den Inhalt</strong><br />
+        Oliver Groß
+      </p>
+      <p>
+        <strong>Hinweis zu Inhalten und externen Links</strong><br />
+        Die Inhalte dieser Web-Visitenkarte wurden mit größter Sorgfalt erstellt. Für die Richtigkeit,
+        Vollständigkeit und Aktualität der Inhalte wird keine Gewähr übernommen. Trotz sorgfältiger inhaltlicher
+        Kontrolle wird keine Haftung für die Inhalte externer Links übernommen; für den Inhalt der verlinkten Seiten
+        sind ausschließlich deren Betreiber verantwortlich.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Oliver Groß. Alle Rechte vorbehalten.</span>
+    <div class="footer-links">
+      <a class="nach-oben" href="#impressum">Impressum</a>
+      <a class="nach-oben" href="#oben">Nach oben ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const MAX_BILDER = 7;
+
+      document.querySelectorAll("[data-slider]").forEach((sliderEl) => {
+        let bilder = [];
+        try {
+          bilder = JSON.parse(sliderEl.getAttribute("data-images") || "[]");
+        } catch (e) {
+          bilder = [];
+        }
+
+        const auswahl = Array.isArray(bilder) ? bilder.slice(0, MAX_BILDER) : [];
+        if (auswahl.length === 0) return;
+
+        let aktuell = 0;
+
+        sliderEl.innerHTML = `
+          <div class="slider-buehne">
+            <div class="slider-spur">
+              ${auswahl
+                .map(
+                  (bild) => `
+                <figure class="slider-folie">
+                  <img src="${escapeHtml(bild.src || "")}" alt="${escapeHtml(bild.alt || "")}" loading="lazy" />
+                  ${bild.caption ? `<figcaption class="slider-unterschrift">${escapeHtml(bild.caption)}</figcaption>` : ""}
+                </figure>
+              `
+                )
+                .join("")}
+            </div>
+          </div>
+          <div class="slider-steuerung">
+            <button type="button" class="slider-btn prev" aria-label="Vorheriges Bild">← Zurück</button>
+            <div class="slider-punkte" role="tablist" aria-label="Bildauswahl">
+              ${auswahl
+                .map(
+                  (_, idx) => `
+                <button
+                  type="button"
+                  class="slider-punkt ${idx === 0 ? "aktiv" : ""}"
+                  data-index="${idx}"
+                  aria-label="Bild ${idx + 1}"
+                  aria-selected="${idx === 0}"
+                ></button>
+              `
+                )
+                .join("")}
+            </div>
+            <button type="button" class="slider-btn next" aria-label="Nächstes Bild">Weiter →</button>
+            <span class="slider-zaehler">1 / ${auswahl.length}</span>
+          </div>
+        `;
+
+        const spur = sliderEl.querySelector(".slider-spur");
+        const prevBtn = sliderEl.querySelector(".prev");
+        const nextBtn = sliderEl.querySelector(".next");
+        const punkte = Array.from(sliderEl.querySelectorAll(".slider-punkt"));
+        const zaehler = sliderEl.querySelector(".slider-zaehler");
+
+        function zeigeBild(index) {
+          aktuell = Math.max(0, Math.min(index, auswahl.length - 1));
+          spur.style.transform = `translateX(-${aktuell * 100}%)`;
+          prevBtn.disabled = aktuell === 0;
+          nextBtn.disabled = aktuell === auswahl.length - 1;
+          zaehler.textContent = `${aktuell + 1} / ${auswahl.length}`;
+
+          punkte.forEach((punkt, idx) => {
+            const istAktiv = idx === aktuell;
+            punkt.classList.toggle("aktiv", istAktiv);
+            punkt.setAttribute("aria-selected", String(istAktiv));
+          });
+        }
+
+        prevBtn.addEventListener("click", () => zeigeBild(aktuell - 1));
+        nextBtn.addEventListener("click", () => zeigeBild(aktuell + 1));
+        punkte.forEach((punkt) => {
+          punkt.addEventListener("click", () => zeigeBild(Number(punkt.getAttribute("data-index"))));
+        });
+
+        if (auswahl.length === 1) {
+          prevBtn.style.display = "none";
+          nextBtn.style.display = "none";
+          sliderEl.querySelector(".slider-punkte").style.display = "none";
+        }
+
+        zeigeBild(0);
+      });
+
+      function escapeHtml(wert) {
+        return String(wert)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#039;");
+      }
+    })();
+  </script>
+</body>
+</html>
+```[cite: 2]
